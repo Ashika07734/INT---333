@@ -1,1 +1,2 @@
 Hello message
+Nagios installation command: sudo puppet apply nagios.pp
