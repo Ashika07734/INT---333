@@ -56,7 +56,7 @@ Command 18: Display the Puppet agent vardir
 puppet config print vardir
 
 Command 19: Run a Puppet no-op preview on an AWS EC2 instance through Systems Manager
-aws ssm send-command --instance-ids <instance-id> --document-name "AWS-RunShellScript" --parameters '{"commands":["sudo /opt/puppetlabs/bin/puppet agent --test --noop --verbose"]}' --query 'Command.CommandId'
+aws ssm send-command --instance-ids <instance-id> --document-name "AWS-RunShellScript" --parameters '{"commands":["sudo /opt/puppetlabs/bin/puppet agent --test --noop --verbose"]}' --query 'Command.Status' --output text
 
 Command 20: Show the Puppet agent's configured run interval
 puppet config print runinterval
@@ -73,4 +73,7 @@ sudo apt-get update && sudo apt-get install -y awscli
 Command 24: Install Ansible on Ubuntu/Debian
 sudo apt-get update && sudo apt-get install -y ansible
 
-Last Updated: 2026-11-26
+Command 25: Install Nagios core directly on Debian/Ubuntu
+sudo apt-get update && sudo apt-get install -y nagios4
+
+Last Updated: 2026-12-04
