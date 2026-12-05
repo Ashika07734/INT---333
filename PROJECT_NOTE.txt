@@ -1,0 +1,2 @@
+Puppet Automation Toolkit — project notes
+Nagios installation command: sudo puppet apply nagios_service.pp
