@@ -1,0 +1,82 @@
+Daily Puppet Automation Commands
+===============================
+
+Command 1: Validate Puppet Syntax
+puppet parser validate /etc/puppetlabs/code/environments/production/manifests/site.pp
+
+Command 2: Apply Puppet Configuration
+puppet apply /etc/puppetlabs/code/manifests/init.pp
+
+Command 3: List Puppet Resources
+puppet resource service
+
+Command 4: Check Puppet Agent Status
+puppet agent --test
+
+Command 5: Display Puppet Configuration
+puppet config print all
+
+Command 6: Check Puppet Node Status
+puppet node status
+
+Command 7: Check AWS Identity
+aws sts get-caller-identity --profile default
+
+Command 8: Check SSH Service Resource
+puppet resource service sshd
+
+Command 9: Run Puppet Agent in no-daemonize mode
+puppet agent --test --no-daemonize --color=false
+
+Command 10: Run Puppet Agent in debug mode
+puppet agent --test --debug
+
+Command 11: List Installed Puppet Modules
+puppet module list
+
+Command 12: List AWS Systems Manager managed instances
+aws ssm describe-instance-information --query 'InstanceInformationList[].{InstanceId:InstanceId,PingStatus:PingStatus,PlatformName:PlatformName}' --output table
+
+Command 13: List Amazon S3 buckets
+aws s3 ls --profile default
+
+Command 14: Display the Puppet agent environment
+puppet config print environment
+
+Command 15: Display the Puppet agent certname
+puppet config print certname
+
+Command 16: Display the Puppet server setting
+puppet config print server
+
+Command 17: Preview Puppet changes without applying them
+puppet agent --test --noop --verbose
+
+Command 18: Display the Puppet agent vardir
+puppet config print vardir
+
+Command 19: Run a Puppet no-op preview on an AWS EC2 instance through Systems Manager
+aws ssm send-command --instance-ids <instance-id> --document-name "AWS-RunShellScript" --parameters '{"commands":["sudo /opt/puppetlabs/bin/puppet agent --test --noop --verbose"]}' --query 'Command.CommandId' --output text
+
+Command 20: Show the Puppet agent's configured run interval
+puppet config print runinterval
+
+Command 21: Install and start Nagios with Puppet (Debian/Ubuntu)
+sudo puppet apply nagios.pp
+
+Command 22: Install Terraform with Puppet
+sudo puppet apply terraform.pp
+
+Command 23: Install AWS CLI on Ubuntu/Debian
+sudo apt-get update && sudo apt-get install -y awscli
+
+Command 24: Install Ansible on Ubuntu/Debian
+sudo apt-get update && sudo apt-get install -y ansible
+
+Command 25: Install Nagios core directly on Debian/Ubuntu
+sudo apt-get update && sudo apt-get install -y nagios4
+
+Command 26: Verify Nagios installation on Debian/Ubuntu
+sudo systemctl status nagios4 --no-pager
+
+Last Updated: 2026-12-05
